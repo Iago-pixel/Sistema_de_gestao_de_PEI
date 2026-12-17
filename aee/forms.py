@@ -3,7 +3,7 @@ from django import forms
 from django.contrib.auth.models import User
 from django.core.validators import RegexValidator
 
-from .models import Estudante
+from .models import Estudante, PEI
 
 
 class EstudanteForm(forms.ModelForm):
@@ -87,3 +87,73 @@ class EstudanteForm(forms.ModelForm):
 
         return matricula
 
+
+class PEIForm(forms.ModelForm):
+
+    class Meta:
+        model = PEI
+
+        fields = [
+            'estudantes',
+            'periodo',
+            'objetivos',
+            'adaptacoes',
+            'situacao',
+            'versao',
+        ]
+
+        widgets = {
+            'estudantes': forms.SelectMultiple(attrs={
+                'class': 'form-select',
+                'size': 5
+            }),
+
+            'periodo': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Ex.: 2026 - 1º semestre'
+            }),
+
+            'objetivos': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 4
+            }),
+
+            'adaptacoes': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 4
+            }),
+
+            'situacao': forms.Select(attrs={
+                'class': 'form-select'
+            }),
+
+            'versao': forms.TextInput(attrs={
+                'class': 'form-control'
+            }),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['estudantes'].queryset = (
+            Estudante.objects.filter(ativo=True).order_by('nome')
+        )
+
+        self.fields['estudantes'].required = True
+
+    def clean_estudantes(self):
+
+        estudantes = self.cleaned_data['estudantes']
+
+        for estudante in estudantes:
+
+            ja_possui_pei = estudante.peis.exclude(
+                pk=self.instance.pk
+            ).exists()
+
+            if ja_possui_pei:
+                raise forms.ValidationError(
+                    f'O estudante {estudante.nome} já possui um PEI cadastrado.'
+                )
+
+        return estudantes

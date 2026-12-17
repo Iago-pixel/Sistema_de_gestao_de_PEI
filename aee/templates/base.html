@@ -14,19 +14,29 @@
     <link rel="stylesheet" href="{% static 'css/estudantes.css' %}">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="{% static 'css/peis.css' %}">
 </head>
 
 <body>
 
-    <nav class="navbar navbar-dark bg-primary">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
         <div class="container">
-            <a class="navbar-brand" href="{% url 'estudantes' %}">
+    
+            <a class="navbar-brand" href="{% url 'inicio' %}">
                 Sistema PEI
             </a>
-
-            <span class="text-white">
-                {{ request.user.username }}
-            </span>
+    
+            <div class="navbar-nav">
+                <a class="nav-link" href="{% url 'estudantes' %}">
+                    Estudantes
+                </a>
+    
+                <a class="nav-link" href="{% url 'peis' %}">
+                    PEIs
+                </a>
+            </div>
+    
         </div>
     </nav>
 

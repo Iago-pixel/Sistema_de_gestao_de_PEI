@@ -1,0 +1,162 @@
+
+<div class="modal fade" id="modalPEI" tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+
+        <div class="modal-content">
+
+            <form method="POST"
+                  action="{% if pei_edicao %}{% url 'pei_editar' pei_edicao.id %}{% else %}{% url 'pei_salvar' %}{% endif %}">
+
+                {% csrf_token %}
+
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title">
+                            {% if pei_edicao %}
+                                Editar PEI
+                            {% else %}
+                                Novo PEI
+                            {% endif %}
+                        </h5>
+
+                        <small class="text-muted">
+                            Plano Educacional Individualizado
+                        </small>
+                    </div>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="row">
+
+                        <div class="col-12 mb-3">
+                            <label class="form-label">
+                                Estudantes *
+                            </label>
+
+                            {{ form.estudantes }}
+
+                            {% for erro in form.estudantes.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ erro }}
+                                </div>
+                            {% endfor %}
+
+                            <small class="text-muted">
+                                Selecione um ou mais estudantes.
+                            </small>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                Período *
+                            </label>
+
+                            {{ form.periodo }}
+
+                            {% for erro in form.periodo.errors %}
+                                <div class="text-danger small">
+                                    {{ erro }}
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                Versão *
+                            </label>
+
+                            {{ form.versao }}
+
+                            {% for erro in form.versao.errors %}
+                                <div class="text-danger small">
+                                    {{ erro }}
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">
+                                Objetivos pedagógicos
+                            </label>
+
+                            {{ form.objetivos }}
+
+                            {% for erro in form.objetivos.errors %}
+                                <div class="text-danger small">
+                                    {{ erro }}
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">
+                                Adaptações pedagógicas
+                            </label>
+
+                            {{ form.adaptacoes }}
+
+                            {% for erro in form.adaptacoes.errors %}
+                                <div class="text-danger small">
+                                    {{ erro }}
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">
+                                Situação *
+                            </label>
+
+                            {{ form.situacao }}
+
+                            {% for erro in form.situacao.errors %}
+                                <div class="text-danger small">
+                                    {{ erro }}
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                    {% if pei_edicao %}
+                        <div class="alert alert-light border">
+                            <strong>Autor:</strong>
+                            {{ pei_edicao.autor }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Salvar PEI
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
