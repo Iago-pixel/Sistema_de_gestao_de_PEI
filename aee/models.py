@@ -5,7 +5,20 @@ from django.contrib.auth.models import User
 class Estudante(models.Model):
 
     class Necessidades(models.TextChoices):
-        ...
+        TEA = 'TEA', 'Transtorno do Espectro Autista (TEA)'
+        DI = 'DI', 'Deficiência Intelectual'
+        DV = 'DV', 'Deficiência Visual'
+        DA = 'DA', 'Deficiência Auditiva'
+        DF = 'DF', 'Deficiência Física'
+        DM = 'DM', 'Deficiência Múltipla'
+        SURDOCEGUEIRA = 'SC', 'Surdocegueira'
+        ALTAS_HABILIDADES = 'AH', 'Altas Habilidades/Superdotação'
+        TDAH = 'TDAH', 'Transtorno do Déficit de Atenção e Hiperatividade'
+        DISLEXIA = 'DIS', 'Dislexia'
+        DISCALCULIA = 'DIC', 'Discalculia'
+        DISGRAFIA = 'DIG', 'Disgrafia'
+        DISORTOGRAFIA = 'DIO', 'Disortografia'
+        OUTRA = 'OUT', 'Outra'
 
     matricula = models.CharField(max_length=20, unique=True)
     nome = models.CharField(max_length=150)
@@ -13,7 +26,7 @@ class Estudante(models.Model):
     curso = models.CharField(max_length=100)
 
     necessidade = models.CharField(
-        max_length=100,
+        max_length=4,
         choices=Necessidades.choices
     )
 

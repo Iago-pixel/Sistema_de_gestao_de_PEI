@@ -1,0 +1,127 @@
+<div class="modal fade" id="modalEstudante" tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <form method="POST"
+                action="{% if estudante_edicao %}{% url 'estudante_editar' estudante_edicao.id %}{% else %}{% url 'estudante_salvar' %}{% endif %}">
+
+                {% csrf_token %}
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        {% if estudante_edicao %}
+                        Editar estudante
+                        {% else %}
+                        Novo estudante
+                        {% endif %}
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="row">
+
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Matrícula</label>
+
+                            {{ form.matricula }}
+
+                            {% for erro in form.matricula.errors %}
+                            <div class="text-danger small mt-1">
+                                {{ erro }}
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-md-8 mb-3">
+                            <label class="form-label">
+                                Nome completo
+                            </label>
+
+                            {{ form.nome }}
+                            {{ form.nome.errors }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                Data de nascimento
+                            </label>
+
+                            {{ form.data_nascimento }}
+                            {{ form.data_nascimento.errors }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">
+                                Curso
+                            </label>
+
+                            {{ form.curso }}
+                            {{ form.curso.errors }}
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">
+                                Necessidade educacional
+                            </label>
+
+                            {{ form.necessidade }}
+                            {{ form.necessidade.errors }}
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">
+                                Docentes responsáveis
+                            </label>
+
+                            {{ form.docentes }}
+                            {{ form.docentes.errors }}
+
+                            <small class="text-muted">
+                                Você pode selecionar mais de um docente.
+                            </small>
+                        </div>
+
+                        <div class="col-md-12 mb-3">
+                            <div class="form-check">
+                                {{ form.ativo }}
+
+                                <label class="form-check-label">
+                                    Estudante ativo
+                                </label>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+                    {% endif %}
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        Salvar estudante
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
