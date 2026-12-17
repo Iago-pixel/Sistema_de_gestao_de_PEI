@@ -1,0 +1,162 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="pei-header">
+
+    <div>
+        <h2>Planos Educacionais Individualizados</h2>
+        <p class="text-muted">
+            Gerenciamento dos PEIs dos estudantes.
+        </p>
+    </div>
+
+    <button type="button"
+            class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#modalPEI">
+
+        <i class="bi bi-plus-circle me-2"></i>
+        Novo PEI
+
+    </button>
+
+</div>
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Estudantes</th>
+                        <th>Período</th>
+                        <th>Versão</th>
+                        <th>Autor</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for pei in peis %}
+
+                    <tr>
+
+                        <td>{{ pei.id }}</td>
+
+                        <td>
+                            {% for estudante in pei.estudantes.all %}
+                                <span class="badge text-bg-light">
+                                    {{ estudante.nome }}
+                                </span>
+                            {% empty %}
+                                <span class="text-muted">
+                                    Sem estudantes
+                                </span>
+                            {% endfor %}
+                        </td>
+
+                        <td>{{ pei.periodo }}</td>
+
+                        <td>
+                            <span class="badge text-bg-secondary">
+                                {{ pei.versao }}
+                            </span>
+                        </td>
+
+                        <td>{{ pei.autor }}</td>
+
+                        <td>
+                            {% if pei.situacao == 'RASCUNHO' %}
+                                <span class="badge text-bg-secondary">
+                                    {{ pei.get_situacao_display }}
+                                </span>
+
+                            {% elif pei.situacao == 'EM_ANALISE' %}
+                                <span class="badge text-bg-warning">
+                                    {{ pei.get_situacao_display }}
+                                </span>
+
+                            {% elif pei.situacao == 'APROVADO' %}
+                                <span class="badge text-bg-success">
+                                    {{ pei.get_situacao_display }}
+                                </span>
+
+                            {% elif pei.situacao == 'DEVOLVIDO' %}
+                                <span class="badge text-bg-danger">
+                                    {{ pei.get_situacao_display }}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <a href="{% url 'pei_editar' pei.id %}"
+                               class="btn btn-sm btn-outline-primary">
+
+                                <i class="bi bi-pencil"></i>
+                                Editar
+
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7"
+                            class="text-center text-muted py-4">
+
+                            <i class="bi bi-folder2-open fs-2"></i>
+
+                            <p class="mt-2">
+                                Nenhum PEI cadastrado.
+                            </p>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+</div>
+
+{% include 'peis/_modal_form.html' %}
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    {% if modal_aberto %}
+
+        const elemento = document.getElementById('modalPEI');
+
+        const modal = new bootstrap.Modal(elemento);
+
+        modal.show();
+
+    {% endif %}
+
+});
+</script>
+
+{% endblock %}

@@ -1,14 +1,14 @@
+
 from django.urls import path
 from . import views
 
 urlpatterns = [
+
+    # Página inicial
     path('', views.inicio, name='inicio'),
 
-    path(
-        'estudantes/',
-        views.estudantes,
-        name='estudantes'
-    ),
+    # Estudantes
+    path('estudantes/', views.estudantes, name='estudantes'),
 
     path(
         'estudantes/salvar/',
@@ -21,4 +21,20 @@ urlpatterns = [
         views.estudante_salvar,
         name='estudante_editar'
     ),
+
+    # PEIs
+    path('peis/', views.peis, name='peis'),
+
+    path(
+        'peis/salvar/',
+        views.pei_salvar,
+        name='pei_salvar'
+    ),
+
+    path(
+        'peis/<int:id>/editar/',
+        views.pei_salvar,
+        name='pei_editar'
+    ),
+
 ]
