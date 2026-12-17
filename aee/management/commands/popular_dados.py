@@ -53,35 +53,35 @@ class Command(BaseCommand):
         # 3. Criar estudantes
         estudantes = [
             {
-                'matricula': '2026001',
+                'matricula': '20261014040001',
                 'nome': 'Ana Silva',
                 'data_nascimento': date(2012, 3, 15),
                 'curso': 'INF',
                 'ativo': True,
             },
             {
-                'matricula': '2026002',
+                'matricula': '20261014040002',
                 'nome': 'Pedro Santos',
                 'data_nascimento': date(2011, 7, 20),
                 'curso': 'ADM',
                 'ativo': True,
             },
             {
-                'matricula': '2026003',
+                'matricula': '20261014040003',
                 'nome': 'Maria Oliveira',
                 'data_nascimento': date(2012, 11, 5),
                 'curso': 'ENF',
                 'ativo': True,
             },
             {
-                'matricula': '2026004',
+                'matricula': '20261014040004',
                 'nome': 'João Costa',
                 'data_nascimento': date(2010, 5, 10),
                 'curso': 'DIR',
                 'ativo': True,
             },
             {
-                'matricula': '2026005',
+                'matricula': '20261014040005',
                 'nome': 'Lucas Souza',
                 'data_nascimento': date(2011, 9, 25),
                 'curso': 'INF',

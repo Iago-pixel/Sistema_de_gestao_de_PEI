@@ -1,0 +1,47 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="home-container">
+
+    <div class="home-content">
+
+        <div class="home-icon">
+            <i class="bi bi-mortarboard-fill"></i>
+        </div>
+
+        <span class="home-label">
+            GESTÃO EDUCACIONAL
+        </span>
+
+        <h1>
+            Bem-vindo ao<br>
+            <strong>Sistema PEI</strong>
+        </h1>
+
+        <p class="home-description">
+            Plataforma de apoio à gestão dos Planos
+            Educacionais Individualizados, acompanhamento
+            pedagógico e inclusão dos estudantes.
+        </p>
+
+        <a href="{% url 'estudantes' %}"
+           class="btn btn-primary btn-home">
+
+            <i class="bi bi-people-fill me-2"></i>
+            Acessar estudantes
+
+            <i class="bi bi-arrow-right ms-2"></i>
+
+        </a>
+
+    </div>
+
+    <div class="home-footer">
+        Sistema de Gestão de Planos Educacionais Individualizados
+    </div>
+
+</div>
+
+{% endblock %}
